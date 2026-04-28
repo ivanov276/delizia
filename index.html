@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delizia Restaurant</title>
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fafafa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 10%;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 { color: #c0392b; }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    nav a:hover { color: #c0392b; }
+
+    .hero {
+      height: 90vh;
+      background: url('freshly-baked.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero-box {
+      background: rgba(0,0,0,0.55);
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 700px;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      color: white;
+    }
+
+    .hero p {
+      margin-top: 15px;
+      color: #f5f5f5;
+    }
+
+    .section { padding: 70px 10%; }
+
+    h2 {
+      margin-bottom: 25px;
+      color: #222;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+
+    .floating-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #c0392b;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .card {
+      position: relative;
+    }
+
+    .promo-banner {
+      background: linear-gradient(135deg, #c0392b, #e67e22);
+      color: white;
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .pulse {
+      animation: pulseGlow 2.5s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content { padding: 15px; }
+
+    .price {
+      margin-top: 10px;
+      color: #c0392b;
+      font-weight: 600;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover { transform: scale(1.05); }
+
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 15px;
+    }
+
+    .reservation,
+    .newsletter {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    }
+
+    form {
+      display: grid;
+      gap: 15px;
+    }
+
+    input,
+    textarea,
+    select {
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .review {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 12px 22px;
+      background: #c0392b;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn:hover { opacity: 0.95; }
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav a {
+        margin: 0 10px;
+      }
+
+      .hero h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div style="background:#c0392b;color:white;text-align:center;padding:10px;font-size:14px;">
+  Free dessert on reservations for 4+ guests this weekend 🍰
+</div>
+
+<header>
+  <h1>Delizia</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+    <a href="#reservation">Reservation</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-box">
+    <h2>Автентичен вкус. Модерно хранене.</h2>
+    <p>Study template with clean restaurant UI, reservation form and modern sections.</p>
+    <a href="#reservation" class="btn">Reserve Table</a>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Why Choose Us</h2>
+  <div class="testimonials">
+    <div class="review">
+      <h3>Fresh Ingredients</h3>
+      <p>Daily prepared meals using premium fresh local products.</p>
+    </div>
+    <div class="review">
+      <h3>Fast Service</h3>
+      <p>Professional staff focused on quality service and fast delivery.</p>
+    </div>
+    <div class="review">
+      <h3>Premium Experience</h3>
+      <p>Modern atmosphere built for comfort, events and special dinners.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="menu">
+  <h2>Нашето меню</h2>
+  <div class="menu">
+    <div class="card">
+      <div class="floating-badge">Best Seller</div>
+      <img src="ham.jpg" alt="">
+      <div class="card-content">
+        <h3>Пържен стек</h3>
+        <p>Стек изпечен до перфектен стандарт.</p>
+        <p class="price">24.99 лв</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="tart.jpg" alt="">
+      <div class="card-content">
+        <h3>Десерти</h3>
+        <p>Сладки десерти приготвени всеки ден.</p>
+        <p class="price">11.99 лв</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="strawberry-tart.png" alt="">
+      <div class="card-content">
+        <h3>Ягоден кекс</h3>
+        <p>Месечен фаворит.</p>
+        <p class="price">8.99 лв</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="promo-banner pulse">
+    <h2 style="color:white;">Premium Dining Experience</h2>
+    <p>Luxury atmosphere, signature dishes and unforgettable evenings.</p>
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="strawberry.jpg" alt="">
+    <img src="pie-with-choco.jpg" alt="">
+    <img src="sushi.jpg" alt="">
+    <img src="mini-tarts.jpg" alt="">
+    <img src="creampie.jpg" alt="">
+    <img src="pie.jpg" alt="">
+    <img src="ham2.jpg" alt="">
+    <img src="strawberry2.jpg" alt="">
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <img src="weekend-specials.jpg" alt="">
+  <div>
+    <h2>За нас</h2>
+    <p>
+      Ние сме модерен ресторант с визия за бъдещето — elegant design, premium dishes and cozy atmosphere.
+    </p>
+    <a href="#" class="btn">Learn More</a>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Live Stats</h2>
+  <div class="testimonials">
+    <div class="review">
+      <h3>12+</h3>
+      <p>Years of premium restaurant experience.</p>
+    </div>
+    <div class="review">
+      <h3>8,000+</h3>
+      <p>Happy guests served every month.</p>
+    </div>
+    <div class="review">
+      <h3>4.9/5</h3>
+      <p>Average customer satisfaction rating.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Upcoming Events</h2>
+  <div class="testimonials">
+    <div class="review">
+      <h3>Wine Night</h3>
+      <p>Every Thursday with selected premium wine tasting menu.</p>
+    </div>
+    <div class="review">
+      <h3>Live Music Friday</h3>
+      <p>Relaxed dinner atmosphere with live acoustic sessions.</p>
+    </div>
+    <div class="review">
+      <h3>Sunday Family Brunch</h3>
+      <p>Special brunch menu with family-friendly offers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reservation">
+  <div class="reservation">
+    <h2>Table Reservation</h2>
+    <form>
+      <input type="text" placeholder="Full Name">
+      <input type="email" placeholder="Email Address">
+      <input type="date">
+      <select>
+        <option>Select Guests</option>
+        <option>2 People</option>
+        <option>4 People</option>
+        <option>6+ People</option>
+      </select>
+      <button class="btn" type="button">Book Now</button>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Customer Reviews</h2>
+  <div class="testimonials">
+    <div class="review">
+      <p>“Amazing food and super clean modern design. Perfect for date nights.”</p>
+      <strong>— Alex</strong>
+    </div>
+    <div class="review">
+      <p>“Best desserts and excellent service. Template looks premium too.”</p>
+      <strong>— Maria</strong>
+    </div>
+    <div class="review">
+      <p>“Simple but strong layout for practice projects and portfolio work.”</p>
+      <strong>— Daniel</strong>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Chef's Recommendations</h2>
+  <div class="menu">
+    <div class="card">
+      <img src="ham2.jpg" alt="">
+      <div class="card-content">
+        <h3>Signature Steak</h3>
+        <p>Chef-selected premium steak with seasonal sides.</p>
+        <p class="price">29.99 лв</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="pie.jpg" alt="">
+      <div class="card-content">
+        <h3>House Dessert</h3>
+        <p>Freshly prepared dessert with daily seasonal flavor.</p>
+        <p class="price">9.99 лв</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="sushi.jpg" alt="">
+      <div class="card-content">
+        <h3>Fusion Plate</h3>
+        <p>Modern presentation with balanced premium ingredients.</p>
+        <p class="price">19.99 лв</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>FAQ</h2>
+  <div class="testimonials">
+    <div class="review">
+      <h3>Do you accept reservations?</h3>
+      <p>Yes, reservations can be made directly from the reservation form above.</p>
+    </div>
+    <div class="review">
+      <h3>Private Events?</h3>
+      <p>Yes, we support birthdays, business dinners and private celebrations.</p>
+    </div>
+    <div class="review">
+      <h3>Delivery Available?</h3>
+      <p>This template includes showcase content only, but delivery UI can be added.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="newsletter">
+    <h2>Контакт и работно време</h2>
+    <p>Mon - Sun: 10:00 AM - 10:00 PM</p>
+    <p>Location: Благоевград</p>
+    <br>
+    <h3>Join Newsletter</h3>
+    <form>
+      <input type="email" placeholder="Your email">
+      <button class="btn" type="button">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Special Offers</h2>
+  <div class="testimonials">
+    <div class="review">
+      <h3>Weekend Special</h3>
+      <p>20% off selected premium dishes every Friday and Saturday.</p>
+    </div>
+    <div class="review">
+      <h3>Birthday Package</h3>
+      <p>Free dessert and table decoration for birthday reservations.</p>
+    </div>
+    <div class="review">
+      <h3>Business Lunch</h3>
+      <p>Quick lunch menu available Monday to Friday for office guests.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Delizia Restaurant. All rights reserved.</p>
+</footer>
+
+<section class="section">
+  <h2>Instagram Showcase</h2>
+  <div class="gallery">
+    <img src="strawberry.jpg" alt="">
+    <img src="pie.jpg" alt="">
+    <img src="mini-tarts.jpg" alt="">
+    <img src="ham.jpg" alt="">
+  </div>
+</section>
+
+<section class="section">
+  <h2>Loyalty Program</h2>
+  <div class="reservation" style="text-align:center;">
+    <h3>Collect Points With Every Visit</h3>
+    <p>Earn rewards, free desserts and exclusive VIP dining invitations.</p>
+    <button class="btn" type="button" id="loyaltyBtn">Join Program</button>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Opening Countdown</h2>
+  <div class="reservation" style="text-align:center;">
+    <h3 id="countdown">Loading special event countdown...</h3>
+    <p>Next premium dinner event starts soon.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Quick Contact Form</h2>
+  <div class="reservation">
+    <form>
+      <input type="text" placeholder="Subject">
+      <textarea placeholder="Write your message here..."></textarea>
+      <button class="btn" type="button" id="messageBtn">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Simple reservation confirmation popup (template only)
+  const bookBtn = document.querySelector('#reservation .btn');
+  if (bookBtn) {
+    bookBtn.addEventListener('click', () => {
+      alert('Reservation request sent successfully! (Demo template)');
+    });
+  }
+
+  // Newsletter subscribe popup (template only)
+  const subscribeBtn = document.querySelector('#contact .btn');
+  if (subscribeBtn) {
+    subscribeBtn.addEventListener('click', () => {
+      alert('Thanks for subscribing! (Demo template)');
+    });
+  }
+
+  // Loyalty popup
+  const loyaltyBtn = document.getElementById('loyaltyBtn');
+  if (loyaltyBtn) {
+    loyaltyBtn.addEventListener('click', () => {
+      alert('Welcome to the Loyalty Program! (Demo template)');
+    });
+  }
+
+  // Dark mode toggle button
+  const darkToggle = document.createElement('button');
+  darkToggle.textContent = 'Toggle Theme';
+  darkToggle.className = 'btn';
+  darkToggle.style.position = 'fixed';
+  darkToggle.style.bottom = '20px';
+  darkToggle.style.right = '20px';
+  darkToggle.style.zIndex = '9999';
+  document.body.appendChild(darkToggle);
+
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+  });
+
+  const darkStyle = document.createElement('style');
+  darkStyle.innerHTML = `
+    .dark-mode {
+      background: #111;
+      color: #f5f5f5;
+    }
+    .dark-mode .card,
+    .dark-mode .review,
+    .dark-mode .reservation,
+    .dark-mode .newsletter,
+    .dark-mode header {
+      background: #1c1c1c;
+      color: #f5f5f5;
+    }
+    .dark-mode h2,
+    .dark-mode h3,
+    .dark-mode p,
+    .dark-mode nav a {
+      color: #f5f5f5;
+    }
+  `;
+  document.head.appendChild(darkStyle);
+
+  // Message form popup
+  const messageBtn = document.getElementById('messageBtn');
+  if (messageBtn) {
+    messageBtn.addEventListener('click', () => {
+      alert('Message sent successfully! (Demo template)');
+    });
+  }
+
+  // Countdown demo timer
+  const countdown = document.getElementById('countdown');
+  if (countdown) {
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 5);
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        countdown.textContent = 'Tonight is the special dinner event!';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+      countdown.textContent = `${days}d ${hours}h ${minutes}m until next event`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+  }
+
+  // Dynamic current year in footer
+  const footerText = document.querySelector('footer p');
+  if (footerText) {
+    footerText.innerHTML = `© ${new Date().getFullYear()} Delizia Restaurant. All rights reserved.`;
+  }
+</script>
+
+</body>
+</html>
